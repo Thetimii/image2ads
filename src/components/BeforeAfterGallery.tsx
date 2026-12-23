@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { Icon } from "./studio/StudioIcons";
 import { Reveal } from "./studio/StudioMotion";
@@ -38,7 +39,8 @@ const examples = [
     color: "#e9cbbd",
   },
 ];
-function Comparison({ item }: { item: (typeof examples)[number] }) {
+export type ComparisonItem = (typeof examples)[number];
+export function Comparison({ item }: { item: ComparisonItem }) {
   const [position, setPosition] = useState(24);
   return (
     <article className="studio-work-card">
@@ -175,10 +177,10 @@ export default function BeforeAfterGallery() {
       <Reveal>
         <div className="studio-gallery-bottom">
           <span>YOUR PRODUCT COULD BE NEXT.</span>
-          <a href="/signup" className="studio-text-link">
-            Give your photos a new perspective{" "}
+          <Link href="/ai-product-photography" className="studio-text-link">
+            Eight product shots to try{" "}
             <Icon name="arrow" width="18" height="18" />
-          </a>
+          </Link>
         </div>
       </Reveal>
     </section>

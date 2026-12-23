@@ -1,5 +1,13 @@
 import MarketingShell from "@/components/studio/MarketingShell";
 import Link from "next/link";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+  path: "/terms",
+  title: "Terms of Service | Image2Ad",
+  description:
+    "The terms for using Image2Ad, including who owns your photos and the ads you create.",
+});
 
 export default function Terms() {
   return (

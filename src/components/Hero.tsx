@@ -91,8 +91,9 @@ export default function Hero() {
           </Reveal>
           <Reveal delay={0.16}>
             <p className="studio-hero-description">
-              Turn a simple product photo into the ad you wish you’d thought of.
-              Your ideas, a little AI, and a whole lot of possibility.
+              Image2Ad is an AI ad generator for product photos. Upload one
+              photo, describe your idea, and get a finished ad in about a
+              minute.
             </p>
           </Reveal>
           <Reveal delay={0.24}>

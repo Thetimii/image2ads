@@ -191,7 +191,7 @@ export default function HowItWorks() {
           <div className="studio-toolkit">
             <div>
               <Icon name="image" />
-              <span>Product photography</span>
+              <Link href="/ai-product-photography">AI product photography</Link>
             </div>
             <div>
               <Icon name="video" />

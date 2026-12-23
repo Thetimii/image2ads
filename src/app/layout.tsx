@@ -8,6 +8,7 @@ import AnalyticsTracker from "@/components/AnalyticsTracker";
 import { TutorialProvider } from "@/contexts/TutorialContext";
 import { Toaster } from "sonner";
 import { Analytics } from "@vercel/analytics/react";
+import { SITE_URL } from "@/lib/seo";
 import "./globals.css";
 
 const studioFont = Manrope({
@@ -15,9 +16,8 @@ const studioFont = Manrope({
   variable: "--font-studio",
 });
 
-const SITE_URL = "https://www.image2ad.com";
 const SITE_DESCRIPTION =
-  "Image2Ad turns plain product photos into ready-to-use ads. Upload a photo, and AI generates professional ad images, video, and music in about 10-15 seconds - no designer needed.";
+  "Image2Ad is an AI ad generator for product photos. Upload one photo, describe the scene and get a finished ad image in about a minute. Paid plans also make video and music.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -29,9 +29,9 @@ export const metadata: Metadata = {
   icons: {
     icon: "/favicon.ico",
   },
-  alternates: {
-    canonical: SITE_URL,
-  },
+  // No canonical here: every page would inherit it and point to the homepage.
+  // Google Search Console, property https://www.image2ad.com/. Removing it ends the access.
+  verification: { google: "eNyy4q33RXASx5oHJzbbikRjFqM96xuSn4hFXKNGeHI" },
   openGraph: {
     type: "website",
     url: SITE_URL,

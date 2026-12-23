@@ -206,7 +206,7 @@ export function TutorialProvider({ children, userTutorialCompleted = false }: Tu
       id: 'view-results',
       page: 'folder',
       title: 'Step 9: Your Ad is Being Created! 🎨',
-      description: 'Your ad is now being generated! It will appear in the "Generated Ads" section below in about 10-15 seconds.',
+      description: 'Your ad is now being generated! It will appear in the "Generated Ads" section below in about a minute.',
       targetSelector: '[data-tutorial="generated-ads-section"]',
       position: 'top',
       autoAdvance: true

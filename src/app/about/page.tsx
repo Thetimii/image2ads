@@ -1,5 +1,13 @@
 import MarketingShell from "@/components/studio/MarketingShell";
 import Link from "next/link";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+  path: "/about",
+  title: "About Image2Ad: AI Ads From Product Photos",
+  description:
+    "What Image2Ad does, how it turns a product photo into an ad, and who it is made for.",
+});
 
 export default function About() {
   return (
@@ -13,14 +21,13 @@ export default function About() {
         </Link>
 
         <h1 className="text-4xl md:text-5xl font-bold mb-8 bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">
-          About Image 2 Ads
+          About Image2Ad
         </h1>
 
         <div className="prose prose-lg max-w-none">
           <p className="text-xl text-gray-700 mb-6">
-            Image 2 Ads is an AI-powered platform that transforms ordinary
-            product photos into stunning, high-converting advertisements in
-            seconds.
+            Image2Ad is an AI-powered platform that transforms ordinary
+            product photos into finished advertisements.
           </p>
 
           <h2 className="text-2xl font-semibold text-gray-800 mb-4">
@@ -47,7 +54,7 @@ export default function About() {
             Why Choose Us
           </h2>
           <ul className="text-gray-700 mb-6 space-y-2">
-            <li>• Lightning-fast generation (10-15 seconds)</li>
+            <li>• A finished image in about a minute</li>
             <li>• 100% AI-powered - no human designers needed</li>
             <li>• Professional quality results every time</li>
             <li>• Multiple format support for all platforms</li>

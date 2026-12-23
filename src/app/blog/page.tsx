@@ -1,13 +1,14 @@
 import MarketingShell from "@/components/studio/MarketingShell";
 import Link from "next/link";
-import type { Metadata } from "next";
 import { blogPosts } from "@/lib/blog-posts";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Blog",
+export const metadata = pageMetadata({
+  path: "/blog",
+  title: "Product Photo and Ad Guides for Online Sellers | Image2Ad",
   description:
-    "Guides on AI ad generation, ad formats, and turning product photos into ads.",
-};
+    "Guides for online sellers: product photos with a phone, ad sizes for every platform, and how to turn a product photo into an ad with AI.",
+});
 
 export default function BlogIndexPage() {
   return (
@@ -21,11 +22,11 @@ export default function BlogIndexPage() {
         </Link>
 
         <h1 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">
-          Image2Ad Blog
+          Product photo and ad guides
         </h1>
         <p className="text-xl text-gray-700 mb-12">
-          Guides on AI ad generation, ad formats, and turning product photos
-          into ads.
+          How to take product photos with a phone, which sizes your ads need,
+          and how to turn a photo into an ad with AI.
         </p>
 
         <div className="space-y-8">

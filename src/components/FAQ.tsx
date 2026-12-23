@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import Link from "next/link";
 import { Reveal } from "./studio/StudioMotion";
 import { Icon } from "./studio/StudioIcons";
@@ -17,7 +17,7 @@ const faqs = [
   },
   {
     q: "What can I create with Image2Ad?",
-    a: "Create images from text or an existing photo. Pro and Business also unlock text-to-video, image-to-video, and AI music tools in your workspace.",
+    a: "Create images from text or an existing photo. Every paid plan and credit pack also unlocks text-to-video, image-to-video and AI music.",
   },
   {
     q: "How do creative credits work?",
@@ -74,19 +74,21 @@ export default function FAQ() {
                   </span>
                 </button>
               </h3>
-              <AnimatePresence initial={false}>
-                {open === index && (
-                  <motion.div
-                    id={`${id}-${index}`}
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: "auto", opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.25 }}
-                  >
-                    <p>{faq.a}</p>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+              {/* Always rendered, so the answer is part of the HTML while closed. */}
+              <motion.div
+                id={`${id}-${index}`}
+                initial={false}
+                animate={
+                  open === index
+                    ? { height: "auto", opacity: 1 }
+                    : { height: 0, opacity: 0 }
+                }
+                transition={{ duration: 0.25 }}
+                style={{ overflow: "hidden" }}
+                inert={open !== index}
+              >
+                <p>{faq.a}</p>
+              </motion.div>
             </div>
           ))}
         </Reveal>

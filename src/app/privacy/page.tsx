@@ -1,5 +1,13 @@
 import MarketingShell from "@/components/studio/MarketingShell";
 import Link from "next/link";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+  path: "/privacy",
+  title: "Privacy Policy | Image2Ad",
+  description:
+    "What information Image2Ad collects, how we use it, and what happens to the images you upload.",
+});
 
 export default function Privacy() {
   return (

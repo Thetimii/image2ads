@@ -1,3 +1,18 @@
+export interface BlogFigure {
+  src: string // file in /public
+  width: number
+  height: number
+  alt: string
+  caption: string
+}
+
+export interface BlogTable {
+  caption: string // read out by screen readers
+  head: string[]
+  rows: string[][]
+}
+
+// Texts may contain links in the form [label](/path).
 export interface BlogSection {
   heading: string
   // Answer-first summary: 40-60 words, front-loaded conclusion, high fact
@@ -6,6 +21,10 @@ export interface BlogSection {
   // Supporting paragraphs after the summary.
   paragraphs?: string[]
   list?: string[]
+  figure?: BlogFigure
+  table?: BlogTable
+  // Where the facts in this section come from.
+  source?: { label: string; href: string }
 }
 
 export interface BlogFaq {
@@ -15,8 +34,9 @@ export interface BlogFaq {
 
 export interface BlogPost {
   slug: string
-  title: string
-  description: string // 150-160 chars, used for meta description + card excerpt
+  title: string // headline on the page
+  metaTitle?: string // title in search results if the headline has more than 60 characters
+  description: string // up to 155 characters, used for meta description + card excerpt
   publishedAt: string // ISO date
   updatedAt: string
   sections: BlogSection[]
@@ -26,6 +46,37 @@ export interface BlogPost {
   relatedSlugs?: string[]
 }
 
+const FIGURES = {
+  mug: {
+    src: '/blog/mug-before-after.jpg',
+    width: 1200,
+    height: 840,
+    alt: 'Left: product photo of a red mug. Right: AI ad image of a man drinking from the same mug on a balcony by the sea.',
+    caption: 'One product photo, one new scene. The large lettering stayed the same, the small print did not: always check it before you publish.',
+  },
+  tote: {
+    src: '/blog/tote-before-after.jpg',
+    width: 1200,
+    height: 840,
+    alt: 'Left: product photo of a blue tote bag on a hook. Right: AI ad image of a woman carrying the same bag in London.',
+    caption: 'The photo on the left was uploaded, the ad on the right was made from it with Image2Ad.',
+  },
+  hoodie: {
+    src: '/blog/hoodie-before-after.jpg',
+    width: 1200,
+    height: 840,
+    alt: 'Left: the back of a red hoodie with a printed sun. Right: AI image of a man wearing a red hoodie with the print on the front.',
+    caption: 'A typical mistake: the photo shows the back of the hoodie, but the AI put the print on the front. Compare every result with your product.',
+  },
+  homeSetup: {
+    src: '/blog/home-photo-setup.png',
+    width: 1800,
+    height: 1290,
+    alt: 'Diagram of a photo setup at home seen from above: window on the left, product in front of a curved white backdrop, white board on the right, phone on a tripod in front.',
+    caption: 'The window lights one side, the white board brightens the other.',
+  },
+} satisfies Record<string, BlogFigure>
+
 export const blogPosts: BlogPost[] = [
   {
     slug: 'how-to-turn-product-photos-into-ads-with-ai',
@@ -33,12 +84,13 @@ export const blogPosts: BlogPost[] = [
     description:
       'A step-by-step guide to converting a plain product photo into a ready-to-run ad using AI image generation - no designer or editing software required.',
     publishedAt: '2026-07-06',
-    updatedAt: '2026-07-06',
+    updatedAt: '2026-12-24',
     sections: [
       {
         heading: 'The short answer',
+        figure: FIGURES.tote,
         summary:
-          'The core takeaway is: upload a product photo to an AI ad generator, describe the scene or style you want, and the AI produces a finished ad image in 10-15 seconds. Tools like Image2Ad handle background, lighting, and composition automatically - no design software or editing skill is required.',
+          'The core takeaway is: upload a product photo to an AI ad generator, describe the scene or style you want, and the AI produces a finished ad image in about a minute. Tools like Image2Ad handle background, lighting, and composition automatically - no design software or editing skill is required. For ideas, see [eight product shots to try](/ai-product-photography).',
       },
       {
         heading: 'Step 1: Start with a clean product photo',
@@ -81,7 +133,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         q: 'How long does it take to generate an ad from a photo?',
-        a: 'Generation typically takes 10-15 seconds per image with standard AI models. Higher-quality "pro" models may take slightly longer due to higher resolution output.',
+        a: 'On Image2Ad, a standard image takes about a minute. The Pro model takes three to five minutes, because it renders more detail and up to 4K.',
       },
       {
         q: 'What image formats do I need for different ad platforms?',
@@ -97,13 +149,15 @@ export const blogPosts: BlogPost[] = [
   {
     slug: 'ai-ad-generator-vs-designer-agency',
     title: 'AI Ad Generator vs. Hiring a Designer or Agency: Cost and Speed Compared',
+    metaTitle: 'AI Ad Generator vs. Designer or Agency: Cost and Speed',
     description:
-      'A direct comparison of AI ad generation versus hiring a freelance designer or agency, covering cost per ad, turnaround time, and when each option makes sense.',
+      'AI ad generator, freelance designer or agency? Cost per ad, turnaround time and when each one makes sense, side by side.',
     publishedAt: '2026-07-06',
-    updatedAt: '2026-07-06',
+    updatedAt: '2026-12-24',
     sections: [
       {
         heading: 'The short answer',
+        figure: FIGURES.mug,
         summary:
           'AI ad generation costs roughly $0.05-$0.50 per image and delivers results in seconds; a freelance designer typically charges $25-$150 per ad and takes 1-3 days; an agency charges $500-$5,000+ per campaign with a 1-2 week turnaround. AI is faster and cheaper for volume and testing; agencies still lead for large brand campaigns requiring original creative direction.',
       },
@@ -115,7 +169,7 @@ export const blogPosts: BlogPost[] = [
       {
         heading: 'Turnaround time',
         summary:
-          'AI generates an image in 10-15 seconds, meaning dozens of variations can be tested within a single sitting. A freelance designer typically returns a first draft in 1-3 business days, plus revision rounds. An agency campaign timeline runs 1-2 weeks or longer for concepting, drafts, and approval cycles.',
+          'AI generates an image in about a minute, so you can test a dozen variations in one sitting. A freelance designer typically returns a first draft in 1-3 business days, plus revision rounds. An agency campaign timeline runs 1-2 weeks or longer for concepting, drafts, and approval cycles.',
       },
       {
         heading: 'Where a human designer or agency still wins',
@@ -141,7 +195,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         q: 'How much faster is AI ad generation than hiring a designer?',
-        a: 'AI generates an image in 10-15 seconds. A freelance designer typically takes 1-3 business days for a first draft, and an agency campaign can take 1-2 weeks or more.',
+        a: 'AI generates an image in about a minute. A freelance designer typically takes 1-3 business days for a first draft, and an agency campaign can take 1-2 weeks or more.',
       },
       {
         q: 'Should I use AI or an agency for a new brand launch?',
@@ -153,71 +207,96 @@ export const blogPosts: BlogPost[] = [
   {
     slug: 'ad-image-sizes-formats-guide',
     title: 'Ad Image Sizes and Formats for Facebook, Instagram, TikTok, and Google Ads',
+    metaTitle: 'Ad Image Sizes 2026: Facebook, Instagram, TikTok, Google',
     description:
-      'A reference guide to the correct image dimensions and aspect ratios for Facebook, Instagram, TikTok, and Google Ads campaigns.',
+      'Ad image sizes for Facebook, Instagram, TikTok and Google Ads in one overview: 4:5, 9:16, 1:1 and 1.91:1, with the pixels each platform recommends.',
     publishedAt: '2026-07-06',
-    updatedAt: '2026-07-06',
+    updatedAt: '2026-12-24',
     sections: [
       {
         heading: 'The short answer',
         summary:
-          'Instagram and TikTok primarily use a 9:16 vertical format (1080x1920px) for Stories and Reels. Facebook Feed ads use 1:1 square (1080x1080px) or 4:5 vertical. Google Display Ads commonly use 1.91:1 landscape (1200x628px) or 1:1 square. Matching the native aspect ratio avoids automatic cropping that can cut off product or text.',
+          'Four shapes cover almost every ad: 4:5 for the Facebook and Instagram feed (1440 x 1800 pixels), 9:16 for Stories, Reels and TikTok (1440 x 2560 or 1080 x 1920), 1:1 for Marketplace, carousels and Google Ads (1200 x 1200), and 1.91:1 for Google Ads (1200 x 628).',
+        figure: {
+          src: '/blog/ad-image-sizes.png',
+          width: 1800,
+          height: 1155,
+          alt: 'Four ad shapes with their sizes: 9:16 for Stories, Reels and TikTok, 4:5 for the Facebook and Instagram feed and Google Ads, 1:1 for Marketplace, carousels and Google Ads, 1.91:1 for Google Ads.',
+          caption: 'Four shapes, four platforms. All sizes in pixels.',
+        },
       },
       {
         heading: 'Instagram',
         summary:
-          'Instagram Feed posts use 1:1 square (1080x1080px) or 4:5 vertical (1080x1350px) for maximum vertical space in-feed. Instagram Stories and Reels use 9:16 vertical (1080x1920px) full-screen format.',
+          'For the Instagram feed, use 4:5 at 1440 x 1800 pixels or a 1:1 square. Stories and Reels are 9:16 at 1440 x 2560 pixels. In Stories and Reels, keep text out of the top 14 percent and the bottom 35 percent, where the profile name and the buttons are.',
         list: [
-          'Feed post: 1:1 (1080x1080px) or 4:5 (1080x1350px)',
-          'Stories / Reels: 9:16 (1080x1920px)',
+          'Feed: 4:5 (1440 x 1800) or 1:1 (1080 x 1080 or more)',
+          'Stories and Reels: 9:16 (1440 x 2560)',
         ],
+        source: {
+          label: 'Meta Ads Guide, image ads in Instagram Reels',
+          href: 'https://www.facebook.com/business/ads-guide/update/image/instagram-reels',
+        },
       },
       {
         heading: 'Facebook',
         summary:
-          'Facebook Feed ads perform best at 1:1 square (1080x1080px) or 4:5 vertical, since both formats occupy more vertical space on mobile feeds than a landscape image. Facebook Stories ads use the same 9:16 vertical format as Instagram Stories.',
+          'Facebook recommends 4:5 at 1440 x 1800 pixels for Feed and 9:16 at 1440 x 2560 for Stories and Reels. Marketplace and the right column use squares of at least 1080 x 1080. Our [guide to Facebook ad sizes](/blog/facebook-ad-sizes-dimensions) lists every placement with minimum sizes and safe zones.',
         list: [
-          'Feed ad: 1:1 (1080x1080px) or 4:5 (1080x1350px)',
-          'Stories ad: 9:16 (1080x1920px)',
+          'Feed: 4:5 (1440 x 1800)',
+          'Stories and Reels: 9:16 (1440 x 2560)',
+          'Marketplace, right column, carousel: 1:1 (1080 x 1080 or more)',
         ],
+        source: {
+          label: 'Meta Ads Guide, image ads in Facebook Feed',
+          href: 'https://www.facebook.com/business/ads-guide/update/image',
+        },
       },
       {
         heading: 'TikTok',
         summary:
-          'TikTok ads are full-screen vertical video or image at 9:16 (1080x1920px). Content designed for horizontal or square formats gets letterboxed and loses impact in TikTok\'s native feed experience.',
+          'TikTok recommends vertical ads at 9:16. 1080 x 1920 pixels is a common size; the minimum for video is 540 x 960. Square (from 640 x 640) and landscape (from 960 x 540) are accepted, but they leave much of the screen empty.',
+        source: {
+          label: 'TikTok Ads Manager, specifications for in-feed ads',
+          href: 'https://ads.tiktok.com/help/article?aid=9626',
+        },
       },
       {
         heading: 'Google Ads',
         summary:
-          'Google Display Network ads commonly use 1.91:1 landscape (1200x628px), 1:1 square (1200x1200px), or 300x250px for smaller display placements. Google Search ads do not use images directly, but Performance Max campaigns require all three formats.',
+          'A Performance Max campaign needs at least one landscape image (1.91:1, 1200 x 628 pixels) and one square image (1:1, 1200 x 1200). Google also recommends vertical images at 4:5 (960 x 1200). No image may be larger than 5 MB.',
         list: [
-          'Landscape: 1.91:1 (1200x628px)',
-          'Square: 1:1 (1200x1200px)',
-          'Small display: 300x250px',
+          'Landscape: 1.91:1, 1200 x 628 pixels, required',
+          'Square: 1:1, 1200 x 1200 pixels, required',
+          'Vertical: 4:5, 960 x 1200 pixels, recommended',
         ],
+        source: {
+          label: 'Google Ads Help, image assets for Performance Max',
+          href: 'https://support.google.com/google-ads/answer/15995550',
+        },
       },
       {
         heading: 'Generating the right format from the start',
         summary:
-          'AI ad generators that support aspect-ratio selection at generation time (square, landscape, portrait) avoid the quality loss and awkward cropping that comes from resizing a single image after the fact for multiple platforms.',
+          'Choosing the shape before you create an image avoids the awkward crops you get when you resize one picture for every platform. In Image2Ad you pick square, 9:16 or 16:9 before you generate, and make each version from the same product photo.',
       },
     ],
     faqs: [
       {
         q: 'What image size does Instagram Stories use?',
-        a: 'Instagram Stories use a 9:16 vertical aspect ratio at 1080x1920 pixels.',
+        a: '9:16 at 1440 x 2560 pixels. 1080 x 1920 has the same shape and still works.',
       },
       {
         q: 'What is the best image format for a Facebook feed ad?',
-        a: '1:1 square (1080x1080px) or 4:5 vertical (1080x1350px) both perform well, since they occupy more vertical space on mobile feeds than a landscape image.',
+        a: '4:5 vertical at 1440 x 1800 pixels. A 1:1 square works too and fits more placements.',
       },
       {
         q: 'Does TikTok support square or landscape ads?',
-        a: 'TikTok is built for 9:16 full-screen vertical content. Square or landscape content gets letterboxed and performs worse in TikTok\'s native feed.',
+        a: 'Yes, square from 640 x 640 pixels and landscape from 960 x 540. TikTok recommends 9:16, because it fills the screen.',
       },
       {
         q: 'What image sizes does Google Ads require?',
-        a: 'Google Display and Performance Max campaigns commonly require 1.91:1 landscape (1200x628px), 1:1 square (1200x1200px), and a smaller 300x250px display size.',
+        a: 'For Performance Max, one 1.91:1 image (1200 x 628 pixels) and one 1:1 image (1200 x 1200) are required. A 4:5 image (960 x 1200) is recommended.',
       },
     ],
     relatedSlugs: ['facebook-ad-sizes-dimensions', 'facebook-carousel-ad-size'],
@@ -225,9 +304,10 @@ export const blogPosts: BlogPost[] = [
   {
     slug: 'ecommerce-product-photography',
     title: 'Ecommerce Product Photography: The Complete Guide',
-    description: 'A complete guide to ecommerce product photography covering equipment, lighting, composition, batch workflow, common mistakes, and a faster AI-based alternative.',
+    description:
+      'How to photograph products for an online store: equipment, lighting, composition, batch workflow, common mistakes and a faster way with AI.',
     publishedAt: '2026-07-07',
-    updatedAt: '2026-07-07',
+    updatedAt: '2026-12-24',
     sections: [
       {
         heading: 'The short answer',
@@ -259,6 +339,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         heading: 'Lighting setups: natural light vs softbox',
+        figure: FIGURES.homeSetup,
         summary: 'Natural light from a large north-facing window is free and produces soft, flattering light, but it changes throughout the day and is unreliable in bad weather. A two-softbox setup costs more upfront but gives identical lighting every session, which matters more as a catalog grows past a handful of products.',
         paragraphs: [
           'Natural light works best next to a large window that does not get direct harsh sun, ideally mid-morning to mid-afternoon when light is soft and diffused. Place the product near the window with the light source at roughly a 45-degree angle, and use a white foam board on the opposite side to bounce light back into the shadow side. This produces soft, even light for free, but the color temperature and brightness shift throughout the day, which makes it harder to shoot a large catalog with consistent results across multiple sessions.',
@@ -304,10 +385,11 @@ export const blogPosts: BlogPost[] = [
       },
       {
         heading: 'The shortcut: AI photos instead of a full setup',
-        summary: 'For sellers who cannot justify a lighting kit, backdrop, and tripod for every product, Image2Ad turns a plain phone photo into a polished, ad-ready image in about 10 to 15 seconds using AI, with no editing software or photography setup required. It supports both text-to-image and image-to-image generation.',
+        figure: FIGURES.mug,
+        summary: 'For sellers who cannot justify a lighting kit, backdrop, and tripod for every product, Image2Ad turns a plain phone photo into a polished, ad-ready image in about a minute using AI, with no editing software or photography setup required. It supports both text-to-image and image-to-image generation.',
         paragraphs: [
           'The workflow is simple: upload a product photo, even one shot on a phone with imperfect lighting, and Image2Ad generates a clean, ad-ready version using either the standard nano-banana model for fast social and testing content, or the higher nano-banana-pro tier for sharper detail and higher resolution suited to hero shots or paid campaigns. Because it works from an existing photo (image-to-image) or a text description (text-to-image), it fits both sellers who already have rough product shots and sellers who need a placeholder image before a real photoshoot happens.',
-          'This is not a replacement for a full photography setup on every product forever, but it removes the barrier for sellers who need something ad-ready today rather than after a scheduled shoot. Image2Ad has a free plan with 3 free images and no card required, a Starter plan at 19 dollars a month for 100 credits, a Pro plan at 39 dollars a month for 300 credits with HD generation, video and music generation, and full commercial usage rights, and a Business plan at 99 dollars a month for 1,000 credits for teams generating at higher volume.',
+          'This is not a replacement for a full photography setup on every product forever, but it removes the barrier for sellers who need something ad-ready today rather than after a scheduled shoot. Image2Ad has a free plan with 3 free images and no card required, a Starter plan at 19 dollars a month for 100 credits, a Pro plan at 39 dollars a month for 300 credits, and a Business plan at 99 dollars a month for 1,000 credits. Every paid plan includes HD images without a watermark, video, music and commercial use.',
         ],
       },
     ],
@@ -323,9 +405,10 @@ export const blogPosts: BlogPost[] = [
   {
     slug: 'ecommerce-product-photography-services',
     title: 'Ecommerce Product Photography Services: What They Cost and When to Hire One',
+    metaTitle: 'Ecommerce Product Photography Services: Costs and Options',
     description: 'How ecommerce product photography services work, what they typically deliver, how to brief a photographer, and when an AI alternative makes more sense.',
     publishedAt: '2026-07-07',
-    updatedAt: '2026-07-07',
+    updatedAt: '2026-12-24',
     sections: [
       {
         heading: 'The short answer',
@@ -338,7 +421,7 @@ export const blogPosts: BlogPost[] = [
           'DIY: lowest cost, best for small catalogs and simple products, requires the most personal time.',
           'Freelance photographer: moderate cost, good for small to mid-size catalogs, adds professional lighting and retouching.',
           'Photography studio: higher cost, built for volume and consistency across large catalogs.',
-          'AI generation (Image2Ad): low cost, fastest turnaround at about 10 to 15 seconds per image, works from a photo you already have.',
+          'AI generation (Image2Ad): low cost, fastest turnaround at about a minute per image, works from a photo you already have.',
         ],
       },
       {
@@ -396,10 +479,11 @@ export const blogPosts: BlogPost[] = [
       },
       {
         heading: 'The AI alternative: ad-ready photos without a shoot',
-        summary: 'Image2Ad turns an existing product photo, even a rough phone shot, into a polished, ad-ready image in about 10 to 15 seconds, without booking a studio or waiting for a shoot to be scheduled. It works well for sellers who need speed and low cost rather than a full production shoot.',
+        figure: FIGURES.mug,
+        summary: 'Image2Ad turns an existing product photo, even a rough phone shot, into a polished, ad-ready image in about a minute, without booking a studio or waiting for a shoot to be scheduled. It works well for sellers who need speed and low cost rather than a full production shoot.',
         paragraphs: [
           'Instead of scheduling and paying for a shoot, sellers can upload a photo they already have and let Image2Ad generate a clean, ad-ready version using the standard nano-banana model for everyday content, or nano-banana-pro for sharper detail on hero shots and paid campaigns. It supports both image-to-image (starting from a real photo) and text-to-image generation.',
-          'Image2Ad offers a free plan with 3 free images and no card required, a Starter plan at 19 dollars a month for 100 credits, a Pro plan at 39 dollars a month for 300 credits with HD generation, video and music generation, and full commercial usage rights, and a Business plan at 99 dollars a month for 1,000 credits. For sellers who need volume without booking a studio, this is usually far cheaper and faster than a traditional photography service.',
+          'Image2Ad offers a free plan with 3 free images and no card required, a Starter plan at 19 dollars a month for 100 credits, a Pro plan at 39 dollars a month for 300 credits, and a Business plan at 99 dollars a month for 1,000 credits. Every paid plan includes HD images without a watermark, video, music and commercial use. For sellers who need volume without booking a studio, this is usually far cheaper and faster than a traditional photography service.',
         ],
       },
     ],
@@ -414,9 +498,10 @@ export const blogPosts: BlogPost[] = [
   {
     slug: 'ecommerce-product-photographer',
     title: 'Ecommerce Product Photographer: What They Do and How to Hire One',
+    metaTitle: 'Ecommerce Product Photographer: Rates and How to Hire',
     description: 'What an ecommerce product photographer does, typical rates, how to find and vet one, key questions to ask, and when AI covers the same need for less.',
     publishedAt: '2026-07-07',
-    updatedAt: '2026-07-07',
+    updatedAt: '2026-12-24',
     sections: [
       {
         heading: 'The short answer',
@@ -491,10 +576,11 @@ export const blogPosts: BlogPost[] = [
       },
       {
         heading: 'When AI generation covers the same need for less',
-        summary: 'For straightforward listing and ad photos, Image2Ad can generate an ad-ready image from an existing product photo in about 10 to 15 seconds, which covers much of what a photographer is hired for on everyday products without booking a shoot.',
+        figure: FIGURES.tote,
+        summary: 'For straightforward listing and ad photos, Image2Ad can generate an ad-ready image from an existing product photo in about a minute, which covers much of what a photographer is hired for on everyday products without booking a shoot.',
         paragraphs: [
           'A photographer is still the right call for technically difficult products or high-end campaign hero shots, but for everyday catalog and ad images, Image2Ad works from a photo already taken, even one shot on a phone, and generates a polished version using the standard nano-banana model or the sharper nano-banana-pro tier for hero-quality output. It supports both image-to-image and text-to-image generation.',
-          'Image2Ad has a free plan with 3 free images and no card required, a Starter plan at 19 dollars a month for 100 credits, a Pro plan at 39 dollars a month for 300 credits with HD generation, video and music generation, and full commercial usage rights, and a Business plan at 99 dollars a month for 1,000 credits, which is typically far less than commissioning a photographer for routine listing images.',
+          'Image2Ad has a free plan with 3 free images and no card required, a Starter plan at 19 dollars a month for 100 credits, a Pro plan at 39 dollars a month for 300 credits, and a Business plan at 99 dollars a month for 1,000 credits. Every paid plan includes HD images without a watermark, video, music and commercial use. That is typically far less than commissioning a photographer for routine listing images.',
           'A practical approach many sellers land on is a hybrid: hire a photographer once for a small set of true hero images used across the brand, then use AI generation for the ongoing flow of new product listings that need to go live quickly without waiting on a scheduled shoot every time.',
         ],
       },
@@ -512,7 +598,7 @@ export const blogPosts: BlogPost[] = [
     title: 'Product Photography at Home: A Step-by-Step DIY Guide',
     description: 'A step-by-step guide to shooting usable product photos at home with a phone, window light, and a white foam board, plus common mistakes to avoid.',
     publishedAt: '2026-07-07',
-    updatedAt: '2026-07-07',
+    updatedAt: '2026-12-24',
     sections: [
       {
         heading: 'The short answer',
@@ -534,6 +620,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         heading: 'Setting up your at-home studio space',
+        figure: FIGURES.homeSetup,
         summary: 'Pick a spot beside a large window, not directly in front of it, so the light comes in from the side at roughly a 45-degree angle rather than blowing out the shot from behind. Curve a sheet of poster board behind and under the product to create a seamless background with no visible horizon line.',
         paragraphs: [
           'Position a table or box next to the window so the light hits the product from the side rather than from directly behind it, which would silhouette the product instead of lighting it. Curve a large sheet of white poster board so it runs up the back and along the surface in one continuous piece, known as an infinity curve, to avoid a visible seam or horizon line in the photo.',
@@ -586,9 +673,10 @@ export const blogPosts: BlogPost[] = [
       },
       {
         heading: 'From home photo to ad-ready image with AI',
-        summary: 'Once a decent home photo is captured, Image2Ad can turn it into a polished, ad-ready image in about 10 to 15 seconds, cleaning up background and lighting inconsistencies that are hard to fully fix with a home setup alone.',
+        figure: FIGURES.mug,
+        summary: 'Once a decent home photo is captured, Image2Ad can turn it into a polished, ad-ready image in about a minute, cleaning up background and lighting inconsistencies that are hard to fully fix with a home setup alone.',
         paragraphs: [
-          'Even a well-lit home photo often still has minor background clutter, slight color inconsistency, or a background that is not quite marketplace-clean. Uploading that photo to Image2Ad and generating an ad-ready version with the standard nano-banana model, or nano-banana-pro for sharper detail on a hero image, closes that gap without buying additional equipment.',
+          'Even a well-lit home photo often still has minor background clutter, slight color inconsistency, or a background that is not quite marketplace-clean. Uploading that photo to an [AI product photography](/ai-product-photography) tool like Image2Ad and generating an ad-ready version with the standard nano-banana model, or nano-banana-pro for sharper detail on a hero image, closes that gap without buying additional equipment.',
           'This matters most for sellers who need a listing live the same day a product arrives, rather than waiting to perfect a home lighting setup first. A decent, well-exposed home photo is enough of a starting point; the AI step handles the final polish that would otherwise take additional gear or editing software to achieve manually.',
           'Image2Ad has a free plan with 3 free images and no card required, so a home photo can be tested through the tool before deciding whether to upgrade to a paid plan for higher-volume generation.',
         ],
@@ -607,9 +695,9 @@ export const blogPosts: BlogPost[] = [
     slug: 'ai-photo-editing-tools',
     title: '12 AI Photo Editing Tools for Sellers (2026)',
     description:
-      'A practical roundup of 12 AI photo editing tools sellers use in 2026 - from background removers and upscalers to AI ad generators - grouped by what each is actually for.',
+      '12 AI photo editing tools for online sellers, from background removers and upscalers to AI ad generators, grouped by what each one is for.',
     publishedAt: '2026-07-07',
-    updatedAt: '2026-07-07',
+    updatedAt: '2026-12-24',
     sections: [
       {
         heading: 'The short answer',
@@ -618,16 +706,17 @@ export const blogPosts: BlogPost[] = [
       },
       {
         heading: '1. Image2Ad - best for going straight from product photo to finished ad',
+        figure: FIGURES.tote,
         summary:
-          'Image2Ad is built specifically to skip the editing step entirely: upload a product photo, describe the ad you want, and get a finished ad image (plus optional video and music) in about 10-15 seconds. It is not a general photo editor - it is aimed at sellers who need a ready-to-run ad, not a layered file to keep editing.',
+          'Image2Ad is built specifically to skip the editing step entirely: upload a product photo, describe the ad you want, and get a finished ad image in about a minute, plus video and music if you want them. It is not a general photo editor - it is aimed at sellers who need a ready-to-run ad, not a layered file to keep editing.',
         paragraphs: [
           'Most tools on this list edit a photo. Image2Ad answers a narrower and, for most sellers, more useful question: how do I get from "product photo" to "ad I can post today" without opening a design tool at all. The standard nano-banana model handles quick social posts and testing; nano-banana-pro produces sharper, higher-resolution output for hero shots and paid campaigns. Both text-to-image (describe a scene from scratch) and image-to-image (edit around the existing product photo) are supported.',
-          'Pricing: the free plan includes 3 free images with no card required. Starter is $19/month for 100 credits (or $149/year). Pro is $39/month for 300 credits (or $299/year) and adds HD generation, video and music generation, and full commercial usage rights. Business is $99/month for 1,000 credits (or $799/year).',
+          'Pricing: the free plan includes 3 free images with no card required. Starter is $19/month for 100 credits (or $149/year), Pro is $39/month for 300 credits (or $299/year), and Business is $99/month for 1,000 credits (or $799/year). Every paid plan includes HD images without a watermark, video, music and commercial use.',
         ],
         list: [
           'Best for: sellers who want a finished ad, not just an edited photo',
           'Category: AI ad-image generator',
-          'Output time: roughly 10-15 seconds per image',
+          'Output time: about a minute per image, three to five minutes with the Pro model',
           'Notable feature: also generates ad video and music from the same source photo',
         ],
       },
@@ -744,15 +833,16 @@ export const blogPosts: BlogPost[] = [
   {
     slug: 'ai-product-photoshoot',
     title: 'What Is an AI Product Photoshoot? A Practical Guide for Sellers',
+    metaTitle: 'What Is an AI Product Photoshoot? A Guide for Sellers',
     description:
       'An AI product photoshoot explained: how it works, what it replaces, what it still can\'t do, and how to run one from a single product photo using Image2Ad.',
     publishedAt: '2026-07-07',
-    updatedAt: '2026-07-07',
+    updatedAt: '2026-12-24',
     sections: [
       {
         heading: 'The short answer',
         summary:
-          'An AI product photoshoot means generating multiple styled, ad-ready product images from one or a few source photos using AI, instead of booking a studio, photographer, and props. A seller uploads an existing photo, describes different scenes or angles, and the AI produces variations in seconds - useful for testing creative and covering multiple platforms without a physical shoot.',
+          'An AI product photoshoot means generating multiple styled, ad-ready product images from one or a few source photos using AI, instead of booking a studio, photographer, and props. A seller uploads an existing photo, describes different scenes or angles, and the AI produces the variations. This is the workflow behind our [AI product photography](/ai-product-photography) page, where you can see examples and copy eight prompts.',
       },
       {
         heading: 'What "AI product photoshoot" actually means',
@@ -765,6 +855,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         heading: 'How it works, step by step',
+        figure: FIGURES.mug,
         summary:
           'The process has four steps: capture one usable source photo, describe the scene or style for each variation, generate and review the output, then export in the aspect ratio each platform needs. Each step takes seconds to a few minutes, and the same source photo can be reused for unlimited scene variations.',
         list: [
@@ -800,11 +891,11 @@ export const blogPosts: BlogPost[] = [
       {
         heading: 'Running an AI product photoshoot with Image2Ad',
         summary:
-          'Image2Ad supports this workflow directly: upload a source photo, describe each scene in plain language, and generate variations in about 10-15 seconds each using the standard nano-banana model, or nano-banana-pro for higher-resolution hero shots. Both text-to-image and image-to-image modes are supported, so the source photo can be lightly adjusted or fully re-staged.',
+          'Image2Ad supports this workflow directly: upload a source photo, describe each scene in plain language, and generate variations in about a minute each using the standard nano-banana model, or nano-banana-pro for higher-resolution hero shots. Both text-to-image and image-to-image modes are supported, so the source photo can be lightly adjusted or fully re-staged.',
         list: [
           'Free plan: 3 free images, no card required',
-          'Starter: $19/month for 100 credits ($149/year)',
-          'Pro: $39/month for 300 credits ($299/year), HD generation, video and music generation, full commercial usage rights',
+          'Starter: $19/month for 100 credits ($149/year), with HD, video, music and commercial use',
+          'Pro: $39/month for 300 credits ($299/year)',
           'Business: $99/month for 1,000 credits ($799/year)',
         ],
       },
@@ -843,7 +934,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         q: 'How much does an AI product photoshoot cost?',
-        a: 'On Image2Ad, plans start with a free tier (3 free images, no card required), with paid plans from $19/month for 100 credits up to $99/month for 500 credits - a small fraction of the cost of a physical shoot.',
+        a: 'On Image2Ad, plans start with a free tier (3 free images, no card required), with paid plans from $19/month for 100 credits up to $99/month for 1,000 credits - a small fraction of the cost of a physical shoot.',
       },
     ],
     relatedSlugs: ['ai-photo-editing-tools', 'ai-for-product-photography', 'ecommerce-product-photography'],
@@ -851,18 +942,20 @@ export const blogPosts: BlogPost[] = [
   {
     slug: 'ai-for-product-photography',
     title: 'AI for Product Photography: How It\'s Used and Where It Falls Short',
+    metaTitle: 'AI for Product Photography: Uses and Limits',
     description:
-      'How AI is actually used across product photography - background generation, upscaling, style transfer, and batch variations - plus practical use cases and real limitations.',
+      'How sellers use AI for product photos: new backgrounds, upscaling, style changes and variations. With real examples and the limits you should know.',
     publishedAt: '2026-07-07',
-    updatedAt: '2026-07-07',
+    updatedAt: '2026-12-24',
     sections: [
       {
         heading: 'The short answer',
         summary:
-          'AI is used in product photography for four main jobs: generating or replacing backgrounds, upscaling low-resolution images, transferring lighting or style onto a photo, and producing batch variations of the same product for testing or catalog use. It speeds up all four dramatically but still depends on a reasonably clear, well-lit source photo to work from.',
+          '[AI product photography](/ai-product-photography) covers four main jobs: generating or replacing backgrounds, upscaling low-resolution images, transferring lighting or style onto a photo, and producing batch variations of the same product for testing or catalog use. AI speeds up all four, but it still depends on a reasonably clear, well-lit source photo.',
       },
       {
         heading: 'Background generation and replacement',
+        figure: FIGURES.tote,
         summary:
           'The most common AI use case in product photography is swapping a plain or cluttered background for a styled scene - a marble counter, an outdoor setting, a solid brand color - without physically restaging the shot. This is typically the first thing sellers reach for because it has the biggest visible impact for the least effort.',
         paragraphs: [
@@ -910,6 +1003,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         heading: 'Where AI still falls short',
+        figure: FIGURES.hoodie,
         summary:
           'AI does not fix a badly-lit, blurry, or poorly-framed original photo - it works from what is visible in the source image, so a weak input produces a weak output regardless of how good the model is. It also cannot guarantee exact color fidelity for products where precise color matching is critical.',
         paragraphs: [
@@ -920,11 +1014,11 @@ export const blogPosts: BlogPost[] = [
       {
         heading: 'Putting it together with Image2Ad',
         summary:
-          'Image2Ad combines background generation, style application, and batch variation into one step: upload a product photo, describe the scene, and get a finished ad image in about 10-15 seconds using the standard nano-banana model, or nano-banana-pro for sharper, higher-resolution results on hero shots and paid campaigns.',
+          'Image2Ad combines background generation, style application, and batch variation into one step: upload a product photo, describe the scene, and get a finished ad image in about a minute using the standard nano-banana model, or nano-banana-pro for sharper, higher-resolution results on hero shots and paid campaigns.',
         list: [
           'Free: 3 free images, no card required',
-          'Starter: $19/month for 100 credits ($149/year)',
-          'Pro: $39/month for 300 credits ($299/year), HD generation, video and music, full commercial usage rights',
+          'Starter: $19/month for 100 credits ($149/year), with HD, video, music and commercial use',
+          'Pro: $39/month for 300 credits ($299/year)',
           'Business: $99/month for 1,000 credits ($799/year)',
         ],
       },
@@ -962,15 +1056,16 @@ export const blogPosts: BlogPost[] = [
   {
     slug: 'ai-clothing-model-generator',
     title: 'AI Clothing Model Generator: How Sellers Put Apparel on a Model Without a Photoshoot',
+    metaTitle: 'AI Clothing Model Generator: Show Apparel on a Model',
     description:
-      'How apparel sellers use an AI clothing model generator to show products on a generated model instead of a paid photoshoot, step by step, with realistic limitations.',
+      'How an AI clothing model generator puts your garment on a model from one photo, step by step, and why fit and prints still need a check.',
     publishedAt: '2026-07-07',
-    updatedAt: '2026-07-07',
+    updatedAt: '2026-12-24',
     sections: [
       {
         heading: 'The short answer',
         summary:
-          'An AI clothing model generator takes a photo of an apparel product - on a flat lay, mannequin, or hanger - and generates an image of that same item worn by a realistic AI-generated model, without a human model or paid photoshoot. Sellers upload the product photo, describe the model and setting, and get a finished image in seconds; fit and drape are approximated, not measured.',
+          'An AI clothing model generator takes a photo of an apparel product - on a flat lay, mannequin, or hanger - and generates an image of that same item worn by a realistic AI-generated model, without a human model or paid photoshoot. Sellers upload the product photo, describe the model and setting, and get a finished image in about a minute; fit and drape are approximated, not measured.',
       },
       {
         heading: 'Why sellers use this instead of a photoshoot',
@@ -1004,16 +1099,17 @@ export const blogPosts: BlogPost[] = [
       {
         heading: 'Doing this with Image2Ad',
         summary:
-          'Image2Ad supports this through image-to-image generation: upload the flat-lay or mannequin photo, describe the model and scene, and get a result in about 10-15 seconds with the standard nano-banana model, or use nano-banana-pro for sharper detail on a hero product image or paid campaign creative.',
+          'Image2Ad supports this through image-to-image generation: upload the flat-lay or mannequin photo, describe the model and scene, and get a result in about a minute with the standard nano-banana model, or use nano-banana-pro for sharper detail on a hero product image or paid campaign creative.',
         list: [
           'Free: 3 free images, no card required',
-          'Starter: $19/month for 100 credits ($149/year)',
-          'Pro: $39/month for 300 credits ($299/year), HD generation, video and music generation, full commercial usage rights',
+          'Starter: $19/month for 100 credits ($149/year), with HD, video, music and commercial use',
+          'Pro: $39/month for 300 credits ($299/year)',
           'Business: $99/month for 1,000 credits ($799/year)',
         ],
       },
       {
         heading: 'Fit and drape: what AI approximates versus what it doesn\'t',
+        figure: FIGURES.hoodie,
         summary:
           'AI-generated model images approximate how a garment might drape on a body but do not measure or guarantee actual fit, stretch, or fabric behavior for a specific size. The generated image is a styling and marketing asset, not a substitute for real fit data.',
         paragraphs: [
@@ -1068,7 +1164,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         q: 'How much does it cost to generate AI model images for clothing?',
-        a: 'On Image2Ad, plans start free with 3 free images and no card required, with paid tiers from $19/month for 100 credits up to $99/month for 500 credits.',
+        a: 'On Image2Ad, plans start free with 3 free images and no card required, with paid tiers from $19/month for 100 credits up to $99/month for 1,000 credits.',
       },
     ],
     relatedSlugs: ['ai-photo-editing-tools', 'ai-for-product-photography'],
@@ -1076,10 +1172,11 @@ export const blogPosts: BlogPost[] = [
   {
     slug: 'ai-food-photography',
     title: 'AI Food Photography: Turning a Phone Photo Into an Ad-Ready Shot',
+    metaTitle: 'AI Food Photography: From Phone Photo to Ad-Ready Shot',
     description:
       'How to use AI food photography to turn a phone photo of food or drink into a styled, ad-ready image, plus lighting and styling tips specific to food.',
     publishedAt: '2026-07-07',
-    updatedAt: '2026-07-07',
+    updatedAt: '2026-12-24',
     sections: [
       {
         heading: 'The short answer',
@@ -1096,6 +1193,10 @@ export const blogPosts: BlogPost[] = [
       },
       {
         heading: 'Lighting tips for food, before AI',
+        figure: {
+          ...FIGURES.homeSetup,
+          caption: 'The same setup works for food: light from the side, a white board opposite.',
+        },
         summary:
           'Soft, natural side lighting is the most reliable base for food photos: it shows texture without harsh glare, and avoids the flat, washed-out look of direct overhead light or on-camera flash. Shooting near a window in indirect daylight is usually enough for a usable source photo.',
         paragraphs: [
@@ -1144,11 +1245,11 @@ export const blogPosts: BlogPost[] = [
       {
         heading: 'Generating the shot with Image2Ad',
         summary:
-          'Image2Ad turns a phone photo of food or drink into a finished ad image by generating a new background, lighting, and styling detail from a text description, in about 10-15 seconds with the standard nano-banana model, or with nano-banana-pro for sharper detail on a hero shot or paid campaign.',
+          'Image2Ad turns a phone photo of food or drink into a finished ad image by generating a new background, lighting, and styling detail from a text description, in about a minute with the standard nano-banana model, or with nano-banana-pro for sharper detail on a hero shot or paid campaign.',
         list: [
           'Free: 3 free images, no card required',
-          'Starter: $19/month for 100 credits ($149/year)',
-          'Pro: $39/month for 300 credits ($299/year), HD generation, video and music generation, full commercial usage rights',
+          'Starter: $19/month for 100 credits ($149/year), with HD, video, music and commercial use',
+          'Pro: $39/month for 300 credits ($299/year)',
           'Business: $99/month for 1,000 credits ($799/year)',
         ],
       },
@@ -1195,7 +1296,7 @@ export const blogPosts: BlogPost[] = [
     description:
       'How to photograph rings, earrings, and necklaces at home: macro focus, lighting that kills glare, clean backgrounds, common mistakes, and the AI shortcut.',
     publishedAt: '2026-07-07',
-    updatedAt: '2026-07-07',
+    updatedAt: '2026-12-24',
     sections: [
       {
         heading: 'The short answer',
@@ -1225,6 +1326,13 @@ export const blogPosts: BlogPost[] = [
       },
       {
         heading: 'Lighting: controlling glare, reflections, and shine',
+        figure: {
+          src: '/blog/jewelry-photo-setup.png',
+          width: 1800,
+          height: 1290,
+          alt: 'Diagram of a jewelry photo setup seen from above: ring on a plain card, two lights at 45 degrees behind diffusers, phone on a tripod in front.',
+          caption: 'Two soft lights from the sides spread the shine. One hard light from the front burns it out.',
+        },
         summary:
           'Direct light on metal or gemstones creates harsh hotspots and mirror-like reflections, including reflections of the photographer. Diffusing the light source with a lightbox, white shower curtain, or parchment paper, and placing two lights at roughly 45 degree angles rather than one straight-on light, spreads the shine evenly across the piece.',
         list: [
@@ -1270,7 +1378,7 @@ export const blogPosts: BlogPost[] = [
       {
         heading: 'Turning a decent jewelry photo into a styled ad',
         summary:
-          'Once a clean, well-lit jewelry photo exists, an AI ad generator like Image2Ad can turn it into a styled ad without a studio, a model, or editing software: placing the piece on a model, generating a lifestyle background, or producing multiple ad variations from a single photo in about 10-15 seconds.',
+          'Once a clean, well-lit jewelry photo exists, an AI ad generator like Image2Ad can turn it into a styled ad without a studio, a model, or editing software: placing the piece on a model, generating a lifestyle background, or producing multiple ad variations from a single photo in about a minute each.',
         paragraphs: [
           'A jewelry photo shot on a plain background at home is a good input for an image-to-image AI generation, not a finished ad. Image2Ad can take that same close-up shot and place the piece in a styled scene, such as worn by a model, set against a boutique backdrop, or arranged as a gift-ready flat lay, without a second photo shoot.',
           'For everyday social posts, the standard nano-banana model is fast enough to test several styled variations. For a hero image on a paid campaign or a storefront banner, nano-banana-pro produces sharper detail, which matters for jewelry since fine engraving and stone facets are the first thing to look soft in a low-resolution image. Aspect ratio can be chosen at generation time, so the same photo can be produced as a square post, a vertical Story, or a landscape banner without cropping into the piece.',
@@ -1296,7 +1404,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         q: 'How do I make a jewelry photo look like a professional ad without a studio?',
-        a: 'Shoot a clean, well-lit close-up on a plain background, then run it through an AI ad generator such as Image2Ad, which can place the piece on a model or in a styled lifestyle scene and generate the correct aspect ratio for the platform in about 10-15 seconds.',
+        a: 'Shoot a clean, well-lit close-up on a plain background, then run it through an AI ad generator such as Image2Ad, which can place the piece on a model or in a styled lifestyle scene and generate the correct aspect ratio for the platform in about a minute.',
       },
     ],
     relatedSlugs: ['ecommerce-product-photography', 'ai-photo-editing-tools', 'ai-product-photoshoot'],
@@ -1305,134 +1413,169 @@ export const blogPosts: BlogPost[] = [
     slug: 'facebook-ad-sizes-dimensions',
     title: 'Facebook Ad Sizes and Dimensions 2026: Every Format',
     description:
-      'Every Facebook ad size and dimension for 2026: Feed, Stories, Reels, Marketplace, and Audience Network, plus resolution, file size, and text-in-image limits.',
+      'Every Facebook ad size for 2026: Feed 1440 x 1800, Stories and Reels 1440 x 2560, squares from 1080 x 1080. With safe zones, minimums and file limits.',
     publishedAt: '2026-07-07',
-    updatedAt: '2026-07-07',
+    updatedAt: '2026-12-24',
     sections: [
       {
         heading: 'The short answer',
         summary:
-          'Facebook ad sizes and dimensions vary by placement: Feed ads use 1:1 square (1080x1080px) or 4:5 vertical (1080x1350px), Stories and Reels ads use 9:16 vertical (1080x1920px), Marketplace ads use 1:1 square, and right-column ads use a smaller 1:1 or 1.91:1 format. Minimum resolution is 1080px on the shortest side for all placements.',
+          'For a Facebook Feed image, use a 4:5 vertical image at 1440 x 1800 pixels. For Stories and Reels, use 9:16 at 1440 x 2560 pixels. For Marketplace, the right column and carousel cards, use a square of at least 1080 x 1080 pixels. Save images as JPG or PNG with no more than 30 MB.',
+        figure: {
+          src: '/blog/facebook-ad-sizes.jpg',
+          width: 1800,
+          height: 1545,
+          alt: 'Facebook ad sizes drawn to scale: Feed 4:5 at 1440 x 1800, Stories and Reels 9:16 at 1440 x 2560 with safe zones, square 1:1 from 1080 x 1080 pixels.',
+          caption: 'The same ad in the three shapes you need, drawn to scale. The dark area in the middle picture is covered by buttons and names.',
+        },
+        table: {
+          caption: 'Facebook image ad sizes by placement',
+          head: ['Placement', 'Shape', 'Recommended pixels', 'Minimum pixels'],
+          rows: [
+            ['Feed', '4:5', '1440 x 1800', '600 x 750'],
+            ['Feed, square', '1:1', '1440 x 1440', '600 x 600'],
+            ['Stories', '9:16', '1440 x 2560', '500 wide'],
+            ['Reels', '9:16', '1440 x 2560', '600 wide'],
+            ['Marketplace', '1:1', '1080 x 1080 or more', 'Not stated'],
+            ['Right column', '1:1', '1080 x 1080 or more', '254 x 133'],
+            ['Carousel card', '1:1 or 4:5', '1080 x 1080 or more', 'Not stated'],
+          ],
+        },
+        source: {
+          label: 'Meta Ads Guide, checked in December 2026',
+          href: 'https://www.facebook.com/business/ads-guide/update/image',
+        },
+        paragraphs: [
+          'Older guides list 1080 x 1350 for Feed and 1080 x 1920 for Stories. The shapes are the same, so images in those sizes still work. Meta now simply recommends more pixels.',
+        ],
       },
       {
         heading: 'Feed ads',
         summary:
-          'Feed ads, shown in the main scrolling feed on mobile and desktop, work best at 1:1 square or 4:5 vertical, since both take up more vertical screen space on a phone than a landscape image and typically get more attention while scrolling.',
+          'Meta recommends 4:5 vertical at 1440 x 1800 pixels for single images in Feed. A 1:1 square at 1440 x 1440 is supported too. Both fill more of a phone screen than a landscape photo, which ends up as a narrow strip once it is scaled to the width of the feed.',
         list: [
-          'Recommended: 1:1 square (1080x1080px)',
-          'Also supported: 4:5 vertical (1080x1350px)',
-          'Minimum width: 600px, but 1080px or larger is recommended for sharpness',
-          'Video: same aspect ratios apply, 1:1 or 4:5 outperforms 16:9 landscape in feed placements',
+          'Recommended: 4:5 vertical, 1440 x 1800 pixels',
+          'Also supported: 1:1 square, 1440 x 1440 pixels',
+          'Minimum: 600 pixels wide, and 750 pixels high at 4:5',
+          'The ratio may be off by up to 3 percent',
+          'Text: 50 to 150 characters of primary text, headline up to 27 characters',
         ],
         paragraphs: [
-          'Feed is still the default placement most campaigns are optimized around, and it is also the placement where aspect ratio has the biggest visible impact on cost per result. A 16:9 landscape image, the shape most product photos are shot in by default, only fills a small vertical strip of a mobile screen once it is scaled to the feed width. A 1:1 or 4:5 crop of the same photo occupies noticeably more of the screen, which is why Meta consistently reports better engagement for square and vertical Feed creative than for landscape.',
+          'Most product photos are taken in landscape. Crop them to 4:5 before you upload them, and check the crop yourself instead of leaving it to Ads Manager. Keep the product in the middle so that nothing important is cut off.',
         ],
       },
       {
         heading: 'Stories ads',
         summary:
-          'Stories ads run full-screen between organic Stories and require a 9:16 vertical format at 1080x1920px. Anything not shot or generated natively in 9:16 gets letterboxed with bars or blurred fill on either side, which looks unfinished next to full-screen organic content.',
+          'Stories ads fill the whole phone screen. Use 9:16 at 1440 x 2560 pixels. Keep text, logos and the product out of the top 14 percent, the bottom 35 percent and 6 percent on each side, because Facebook places the profile name and the button there.',
         list: [
-          'Format: 9:16 vertical, 1080x1920px',
-          'Safe zone: keep text and logos out of the top and bottom 14 percent of the frame, which can be covered by profile name and call-to-action buttons',
-          'Video length: up to 120 seconds supported, though 5-15 seconds performs best for ad recall',
+          'Format: 9:16, 1440 x 2560 pixels',
+          'Safe zone in pixels: about 360 from the top, 900 from the bottom and 90 from each side',
+          'Minimum width: 500 pixels',
+          'An image stays on screen for eight seconds or until the viewer swipes',
         ],
+        source: {
+          label: 'Meta Ads Guide, image ads in Facebook Stories',
+          href: 'https://www.facebook.com/business/ads-guide/update/image/facebook-story/outcome-sales',
+        },
         paragraphs: [
-          'Because Stories ads run full-screen with no surrounding feed for context, cropping mistakes are far more visible here than in Feed. An image built for a square or landscape placement and simply stretched to fill 9:16 either leaves blurred bars on the sides or crops off the edges of the product. Building the Stories asset natively in 9:16, rather than resizing a Feed image after the fact, is the difference between an ad that looks intentional and one that looks like an afterthought.',
+          'Don’t stretch a square Feed image to 9:16. You either get blurred bars above and below it, or the edges of your product are cut off. Make the Stories version as its own image, with the product in the upper middle of the frame.',
         ],
       },
       {
         heading: 'Reels ads',
         summary:
-          'Reels ads use the same full-screen 9:16 vertical format as Stories, 1080x1920px, since Reels is Facebook\'s short-form vertical video surface. Static images are supported but video is the native format, and content designed for square or landscape gets cropped or padded.',
+          'Reels use the same format as Stories: 9:16 at 1440 x 2560 pixels, with the same safe zone of 14 percent at the top, 35 percent at the bottom and 6 percent on each side. Images are allowed, but most of what people see around your ad is video.',
         list: [
-          'Format: 9:16 vertical, 1080x1920px',
-          'Video length: typically capped in the range of 60-90 seconds for ad placements, shorter performs better',
-          'Keep key product detail and text centered, since Reels can crop edges differently across devices',
+          'Format: 9:16, 1440 x 2560 pixels',
+          'Safe zone: the same as for Stories',
+          'Minimum width: 600 pixels',
         ],
         paragraphs: [
-          'Reels placements sit inside a scrolling short-video feed, so an ad that looks like a static product photo can stand out for the wrong reasons if it does not fill the frame the same way surrounding organic Reels do. Even a still image should be composed edge-to-edge in 9:16, with the product large enough to read clearly on a phone screen from a normal viewing distance, since Reels is watched almost exclusively on mobile.',
+          'A still image looks out of place in Reels if it doesn’t fill the frame. Compose it from edge to edge in 9:16, and make the product large enough to recognize on a phone at arm’s length.',
         ],
       },
       {
         heading: 'Marketplace ads',
         summary:
-          'Marketplace ads appear in Facebook Marketplace listings and browsing feeds, and Meta recommends 1:1 square images at 1080x1080px, matching the square thumbnail grid that Marketplace listings are displayed in. Landscape or vertical images get cropped to fit that square grid.',
+          'Marketplace shows listings in a grid of square pictures, so Meta recommends 1:1 images of at least 1080 x 1080 pixels. A tall or wide image gets cropped to a square. Center the product and leave a little space around it.',
         list: [
-          'Recommended: 1:1 square, 1080x1080px',
-          'Minimum resolution: 1080x1080px to avoid visible cropping in the listing grid',
-          'Product should be centered, since Marketplace thumbnails crop tightly to the square center',
+          'Format: 1:1, at least 1080 x 1080 pixels',
+          'Maximum file size: 30 MB',
         ],
         paragraphs: [
-          'Marketplace behaves more like a shopping catalog than a social feed, so the image standard is closer to a clean e-commerce listing photo than a lifestyle ad. A plain or simple background with the product filling most of the square frame outperforms busy lifestyle scenes here, since shoppers are scanning a dense grid of thumbnails and need to identify the product at a glance.',
+          'Marketplace works more like a catalog than a social feed. People scan many small pictures at once, so a clear photo on a plain background is easier to recognize than a busy scene.',
         ],
       },
       {
         heading: 'Right column and Audience Network ads',
         summary:
-          'Right-column ads, shown only on Facebook desktop, use a smaller 1:1 square format since the placement itself is a small fixed box beside the feed. Audience Network ads, which run on third-party apps outside Facebook, support both 1:1 square and 1.91:1 landscape depending on the app\'s layout.',
+          'Right column ads appear only on desktop, in a small box next to the page. Use a square of at least 1080 x 1080 pixels and put no text on the image, because it would be too small to read. Audience Network ads run in other apps and use square or landscape images.',
         list: [
-          'Right column (desktop only): 1:1 square, minimum 254x254px, 1080x1080px recommended',
-          'Audience Network: 1:1 square (1080x1080px) or 1.91:1 landscape (1200x628px)',
-          'Right-column ads have very limited space, so simple, high-contrast product shots outperform busy compositions',
+          'Right column: 1:1, at least 1080 x 1080 pixels, minimum 254 x 133',
+          'Right column headline: up to 40 characters',
+          'Audience Network: 1:1 square or 1.91:1 landscape (1200 x 628 pixels)',
         ],
-        paragraphs: [
-          'Right-column ads are a small legacy placement on desktop Facebook, and volume through this placement is much lower than Feed or Stories, but the sizing rule is the same principle that applies everywhere else: match the native shape of the box. Audience Network extends Facebook and Instagram ad delivery into other apps and mobile websites, so its available formats mirror whatever shapes those third-party apps commonly display, which is why both square and landscape are supported there.',
-        ],
+        source: {
+          label: 'Meta Ads Guide, image ads in the right column',
+          href: 'https://www.facebook.com/business/ads-guide/update/image/facebook-right-hand-column',
+        },
       },
       {
         heading: 'Facebook ad image size: resolution, file size, and format',
         summary:
-          'Across all placements, Facebook requires images at least 1080px on the shortest side, in JPG or PNG format, under 30MB for images, and there is no hard minimum file size. Videos have separate limits depending on placement, generally up to 4GB with format requirements of MP4 or MOV.',
+          'Facebook accepts JPG and PNG images of up to 30 MB. The minimum width depends on the placement: 600 pixels in Feed and Reels, 500 in Stories and 254 in the right column. Those are limits, not goals. Upload the recommended size, because small images look soft on modern phones.',
         list: [
-          'File format: JPG or PNG for images, MP4 or MOV for video',
-          'Minimum resolution: 1080px on the shortest side for every placement',
-          'Maximum file size: up to 30MB for images',
-          'Color mode: RGB, not CMYK, since CMYK files can display with shifted or muted colors',
-          'Video file size: generally up to 4GB depending on placement, aim for shorter, lighter files for faster ad review',
+          'File type: JPG or PNG. JPG suits photos, PNG suits graphics with text or sharp edges',
+          'Maximum file size: 30 MB per image',
+          'Color: export in RGB, because CMYK colors can shift',
+          'Video: the same shapes, as MP4 or MOV, up to 4 GB',
         ],
         paragraphs: [
-          'These minimums exist because Facebook serves the same uploaded file across an enormous range of screen sizes and pixel densities, from an older phone to a large tablet or high-resolution desktop monitor. An image uploaded below the 1080px minimum gets stretched to fill the placement anyway, which is what produces the soft, slightly blurry look on ads that were exported at web resolution instead of full resolution. Exporting at 1080px or larger on the shortest side, in RGB, is the simplest way to avoid that.',
+          'Facebook shows the same file on very different screens. If the image has too few pixels, it gets enlarged and looks blurry. Don’t enlarge a small photo yourself either: that adds pixels but no detail.',
         ],
       },
       {
-        heading: 'Text in image guidance',
+        heading: 'How much text may be on the image?',
         summary:
-          'Facebook no longer enforces a hard 20 percent text-coverage rule for ad approval, but ads with large amounts of text on the image are still shown to a smaller audience and often reviewed as lower quality. Keep on-image text short, such as a headline or price, and put full copy in the ad\'s text field instead.',
+          'There is no limit any more. Facebook dropped the old rule that an image may have no more than 20 percent text. It still says that images with less than 20 percent text perform better, so keep it to a short headline or a price and put everything else in the ad text.',
+        source: {
+          label: 'Meta Business Help Center, text in ad images',
+          href: 'https://www.facebook.com/business/help/980593475366490',
+        },
         paragraphs: [
-          'The old rule that rejected any image with more than 20 percent text coverage was removed years ago, but the underlying delivery penalty was not fully removed with it. Heavy text overlay still tends to reduce reach and increase cost per result, because Meta\'s ranking systems favor images that read as photos rather than as graphics or flyers. A short headline, a discount percentage, or a logo is fine; a paragraph of product copy crammed onto the image is not.',
+          'On a phone, your image is only a few centimeters wide. Look at it in that size: if you have to squint, cut words or make them bigger.',
         ],
       },
       {
         heading: 'Best ad size for Facebook if you only make one image',
         summary:
-          'If only one image can be produced, 1:1 square (1080x1080px) is the safest choice, since it displays cleanly in Feed, Marketplace, right column, and Audience Network without letterboxing, and 4:5 vertical is the next best option for extra vertical space in Feed specifically. Neither requires a second crop for Stories or Reels, though those placements still look best in native 9:16.',
+          'Make a square at 1440 x 1440 pixels. It fits Feed, Marketplace, the right column and carousels without being cropped. If almost all of your budget goes into Feed, make a 4:5 image instead. Stories and Reels need their own 9:16 version.',
         paragraphs: [
-          'Square avoids the two failure modes that cost the most reach: horizontal video-style images getting shrunk down in a mobile feed, and vertical 9:16 Stories content getting pillarboxed with blank bars when it runs in Feed. If a campaign needs to run everywhere with a single asset, 1:1 is the format most placements accept without visible compromise.',
-          'For campaigns with a real budget, generating separate assets for Feed (1:1 or 4:5) and Stories/Reels (9:16) from the same product photo takes a few extra seconds with an AI ad generator that supports aspect-ratio selection at generation time, and it avoids the cropping and stretching that comes from resizing one image to fit every placement after the fact.',
+          'With [AI product photography](/ai-product-photography) you can make both from the same product photo: choose square or 9:16 before you generate the image, instead of cropping one picture for every placement.',
         ],
       },
     ],
     faqs: [
       {
         q: 'What is the ideal Facebook ad image size?',
-        a: '1:1 square at 1080x1080px is the most broadly compatible Facebook ad image size, working cleanly across Feed, Marketplace, right column, and Audience Network placements. 4:5 vertical (1080x1350px) is a strong second choice for extra vertical space in Feed.',
+        a: 'For Feed, 1440 x 1800 pixels at 4:5. For Stories and Reels, 1440 x 2560 pixels at 9:16. If you want one image for several placements, use a square of 1440 x 1440 pixels.',
+      },
+      {
+        q: 'Does 1080 x 1350 still work for Facebook Feed?',
+        a: 'Yes. It has the same 4:5 shape as 1440 x 1800, just fewer pixels. You don’t have to redo old ads, but export new ones in the larger size.',
       },
       {
         q: 'What size should a Facebook Stories ad be?',
-        a: 'Facebook Stories ads should be 9:16 vertical at 1080x1920px, matching the full-screen format of organic Stories. Keep text and logos out of the top and bottom 14 percent of the frame to avoid overlap with profile and button elements.',
+        a: '9:16 at 1440 x 2560 pixels. Keep text and logos out of the top 14 percent, the bottom 35 percent and 6 percent on each side.',
       },
       {
         q: 'Is there a minimum resolution for Facebook ads?',
-        a: 'Yes, Facebook recommends images be at least 1080px on the shortest side for every placement. Lower-resolution images can be accepted but often appear soft or blurry, especially on high-density mobile screens.',
+        a: 'Yes: 600 pixels wide in Feed and Reels, 500 in Stories and 254 in the right column. Images that small look blurry, so use the recommended size.',
       },
       {
         q: 'How much text can I put on a Facebook ad image?',
-        a: 'There is no longer a hard rejection limit, but images with heavy text coverage tend to get reduced reach and higher cost per result. Keep on-image text to a short headline or price and put full copy in the ad text field.',
-      },
-      {
-        q: 'What is the best single ad size if I can only make one image?',
-        a: '1:1 square (1080x1080px) is the best single format, since it displays without letterboxing across Feed, Marketplace, right column, and Audience Network. 4:5 vertical is the next best alternative if the campaign runs mainly in Feed.',
+        a: 'There is no limit any more. Facebook says that images with less than 20 percent text perform better, so keep it to a short headline or a price.',
       },
     ],
     relatedSlugs: [
@@ -1445,34 +1588,46 @@ export const blogPosts: BlogPost[] = [
     slug: 'facebook-carousel-ad-size',
     title: 'Facebook Carousel Ad Size: Dimensions and Design Tips',
     description:
-      'The correct Facebook carousel ad size, card count and text limits, and how to design a cohesive multi-card carousel sequence that keeps viewers swiping.',
+      'Facebook carousel ad size: square cards from 1080 x 1080 pixels, 2 to 10 cards, 45 characters per headline. Plus how to design cards people swipe through.',
     publishedAt: '2026-07-07',
-    updatedAt: '2026-07-07',
+    updatedAt: '2026-12-24',
     sections: [
       {
         heading: 'The short answer',
         summary:
-          'The recommended Facebook carousel ad size is 1:1 square at 1080x1080px per card, the standard format for carousel because it displays consistently across every card without cropping. Carousels support 2 to 10 cards, each with its own image or video, headline, and link, so every card should be sized identically for a smooth swipe experience.',
+          'Use square cards (1:1) of at least 1080 x 1080 pixels. A Facebook carousel has 2 to 10 cards, each with its own image or video, headline and link. In Feed, Meta also allows cards at 4:5. Whichever you choose, give all cards the same shape.',
+        figure: {
+          src: '/blog/facebook-carousel-size.jpg',
+          width: 1800,
+          height: 1050,
+          alt: 'Three square carousel cards showing the same blue tote bag: worn in the city, hanging on a wall and as a close-up. 1:1 per card from 1080 x 1080 pixels, 2 to 10 cards, 45 characters per headline.',
+          caption: 'One product, three cards: in use, on its own and close up.',
+        },
+        source: {
+          label: 'Meta Ads Guide, carousel ads, checked in December 2026',
+          href: 'https://www.facebook.com/business/ads-guide/update/carousel',
+        },
       },
       {
         heading: 'Recommended card image size and format',
         summary:
-          'Each carousel card uses the same 1:1 square format at 1080x1080px, in JPG or PNG for images or MP4 for video cards, matching the specs used across other Facebook placements. Square avoids the letterboxing that a mismatched aspect ratio would create when cards sit side by side.',
+          'Each card should be a 1:1 square of at least 1080 x 1080 pixels, saved as JPG or PNG with no more than 30 MB. Video cards can be MP4 or MOV files of up to 4 GB. Square also fits Marketplace, while 4:5 is an option for Feed.',
         list: [
-          'Card size: 1:1 square, 1080x1080px',
-          'File format: JPG or PNG for image cards, MP4 for video cards',
-          'Minimum resolution: 1080x1080px per card to avoid soft or blurry cards on high-density screens',
-          'Every card in the sequence should use the exact same aspect ratio, so the swipe transition looks seamless rather than jumping between shapes',
+          'Card size: 1:1, at least 1080 x 1080 pixels',
+          'Also possible in Feed: 4:5',
+          'Images: JPG or PNG, up to 30 MB each',
+          'Videos: MP4 or MOV, up to 4 GB each',
+          'All cards of one carousel should have the same shape, so nothing jumps while people swipe',
         ],
       },
       {
         heading: 'Card count and structure limits',
         summary:
-          'A Facebook carousel supports a minimum of 2 and a maximum of 10 cards, each with an independent image or video, headline, description, and destination link. Most advertisers use 3 to 5 cards, since fewer than 3 barely qualifies as a sequence and more than 5 sees a drop-off in how many people swipe to the end.',
+          'A Facebook carousel supports a minimum of 2 and a maximum of 10 cards, each with an independent image or video, headline, description, and destination link. Three to five cards are a good start: enough for a small story, and few enough that people reach the last one.',
         list: [
           'Minimum cards: 2',
           'Maximum cards: 10',
-          'Typical effective range: 3 to 5 cards',
+          'A good start: 3 to 5 cards',
           'Each card can link to a different destination, useful for showing several products in one ad',
         ],
         paragraphs: [
@@ -1482,50 +1637,50 @@ export const blogPosts: BlogPost[] = [
       {
         heading: 'Text and headline limits per card',
         summary:
-          'Each carousel card has its own headline, generally most effective under about 40 characters so it does not truncate on mobile, and a short description line beneath it. Primary ad text above the carousel is shared across all cards, so product-specific detail belongs in each card\'s individual headline, not the shared text.',
+          'Meta recommends up to 45 characters for each card headline and up to 18 for the description, with about 80 characters of primary text above the carousel. Longer text gets cut off on phones. All cards share the primary text, so details about one product belong in that card’s headline.',
         list: [
-          'Headline per card: keep under roughly 40 characters to avoid mobile truncation',
-          'Description per card: a short supporting line, ideally under roughly 20-25 characters',
-          'Primary text above the carousel: shared across every card, use it for the overall offer or brand message',
-          'Avoid repeating the same headline on every card; distinct headlines per card give people a reason to keep swiping',
+          'Headline per card: up to 45 characters',
+          'Description per card: up to 18 characters',
+          'Primary text for the whole carousel: about 80 characters',
+          'Give each card its own headline, so there’s a reason to keep swiping',
         ],
       },
       {
         heading: 'Designing a cohesive multi-card sequence',
         summary:
-          'A carousel performs best when the cards feel like one connected sequence rather than unrelated images, using a consistent background, color treatment, and framing across every card. Showing one product from multiple angles, or a small collection in a logical order, gives people a reason to swipe through all of them.',
+          'A carousel works best when the cards feel like one connected sequence rather than unrelated images, using a consistent background, color treatment, and framing across every card. Showing one product from multiple angles, or a small collection in a logical order, gives people a reason to swipe through all of them.',
         list: [
           'Show the same product from different angles: front, side, detail close-up, and in use',
           'Or sequence a small collection in a deliberate order, such as best-seller first to earn the swipe, then complementary items',
           'Keep background, lighting, and color treatment consistent across cards so the sequence reads as one ad, not a slideshow of mismatched photos',
           'Use the final card for a clear call to action, such as a discount, a "shop the full collection" message, or a bundle offer',
-          'Avoid cramming unrelated products into one carousel just to fill the card count; a tight 3-card sequence outperforms a loose 8-card one',
+          'Avoid cramming unrelated products into one carousel just to fill the card count',
         ],
         paragraphs: [
-          'The hardest part of a DIY multi-angle carousel is usually not the design, it is getting consistent lighting and background across several separate photos of the same product taken at different times. An AI ad generator that works from a single source photo, such as Image2Ad, can produce multiple consistent angles or styled variations of the same product in the same square format, which removes the need to reshoot the product several times to fill out a card sequence.',
+          'The hardest part of a DIY multi-angle carousel is usually not the design, it is getting consistent lighting and background across several separate photos of the same product taken at different times. With [AI product photography](/ai-product-photography) you make all cards from one photo: describe a scene for each card and keep the light and the background the same in every description.',
         ],
       },
       {
         heading: 'When to use carousel instead of a single image',
         summary:
-          'Carousel works best for showing product variety, a step-by-step story, or multiple angles of one item, situations a single image cannot cover well. A single 1:1 or 4:5 image, covered in the main Facebook ad sizes guide, is usually the better choice for a straightforward hero shot or a simple promotional message.',
+          'Carousel works best for showing product variety, a step-by-step story, or multiple angles of one item, situations a single image cannot cover well. A single 4:5 image is usually the better choice for a straightforward hero shot or a simple promotional message.',
         paragraphs: [
-          'As a rule of thumb, if the product story needs more than one image to make sense, such as before-and-after, several colorways, or a bundle of related items, carousel is worth the extra setup. If the campaign is a single clear offer built around one hero shot, a single image or video ad, sized using the full Facebook ad sizes and dimensions guide, is simpler to produce and just as effective.',
+          'As a rule of thumb, if the product story needs more than one image to make sense, such as before-and-after, several colorways, or a bundle of related items, carousel is worth the extra setup. If the campaign is a single clear offer built around one hero shot, a single image ad is simpler to produce. Our [guide to Facebook ad sizes](/blog/facebook-ad-sizes-dimensions) has the dimensions for it.',
         ],
       },
     ],
     faqs: [
       {
         q: 'What size should Facebook carousel images be?',
-        a: 'Facebook carousel images should be 1:1 square at 1080x1080px per card. Using the same square format for every card keeps the swipe transition between cards seamless.',
+        a: 'At least 1080 x 1080 pixels as a 1:1 square. In Feed, 4:5 cards are possible too. Give every card of a carousel the same shape.',
       },
       {
         q: 'How many cards can a Facebook carousel ad have?',
-        a: 'A Facebook carousel supports a minimum of 2 and a maximum of 10 cards. Most effective carousels use 3 to 5 cards, since engagement tends to drop off past that point.',
+        a: 'At least 2 and at most 10. Three to five are a good start.',
       },
       {
         q: 'How much text can I put on each carousel card?',
-        a: 'Keep each card headline under roughly 40 characters and the description line under roughly 20-25 characters to avoid truncation on mobile. Save the broader offer or brand message for the shared primary text above the carousel.',
+        a: 'Meta recommends up to 45 characters for the headline and up to 18 for the description. The primary text above the carousel should stay at about 80 characters.',
       },
       {
         q: 'Should every carousel card look the same?',
@@ -1533,7 +1688,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         q: 'Is carousel better than a single image ad on Facebook?',
-        a: 'It depends on the goal. Carousel is better for showing multiple angles, a small product collection, or a sequence. A single 1:1 or 4:5 image is usually better for a straightforward hero shot or a simple promotional message.',
+        a: 'It depends on the goal. Carousel is better for showing multiple angles, a small product collection, or a sequence. A single 4:5 image is usually better for a straightforward hero shot or a simple promotional message.',
       },
     ],
     relatedSlugs: ['facebook-ad-sizes-dimensions', 'ad-image-sizes-formats-guide'],
@@ -1541,8 +1696,9 @@ export const blogPosts: BlogPost[] = [
   {
     slug: 'candle-business-marketing',
     title: 'Candle Business Marketing: A Practical Guide for Home and Small-Batch Sellers',
+    metaTitle: 'Candle Business Marketing: A Guide for Small Makers',
     description:
-      'Practical marketing tactics for small and home candle businesses, covering social content, seasonal launches, gift bundles, craft fairs, email, and product photos.',
+      'Marketing ideas for small candle businesses: social content, seasonal launches, gift bundles, craft fairs, email and product photos.',
     publishedAt: '2026-07-07',
     updatedAt: '2026-07-07',
     sections: [
@@ -1653,6 +1809,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: 'google-ads-copy-generator',
     title: 'Google Ads Copy Generator: How AI-Assisted Ad Copywriting Works',
+    metaTitle: 'Google Ads Copy Generator: How AI Ad Copywriting Works',
     description:
       'How AI tools help write Google Ads copy for Responsive Search Ads, how to match copy to search intent, and where a visual generator like Image2Ad fits in.',
     publishedAt: '2026-07-07',
@@ -1709,7 +1866,7 @@ export const blogPosts: BlogPost[] = [
           'Image2Ad generates the image assets for a campaign - product shots turned into ad-ready visuals for Display and Performance Max - and does not write ad copy. The headlines, descriptions, and keyword targeting for Google Ads still need to be written and reviewed by the advertiser, whether by hand or with a dedicated copy tool.',
         paragraphs: [
           'A typical way the two fit together: an advertiser drafts or generates Responsive Search Ads copy with a copywriting tool or on their own, then separately uses Image2Ad to turn an existing product photo into the image asset variations that Performance Max and Display campaigns require - different aspect ratios, styled backdrops, seasonal versions of the same product shot. Image2Ad speeds up the image side specifically; it has no role in generating or checking the text side of a Google Ads campaign.',
-          'This distinction matters because some tools blur the line and imply an all-in-one ad generator writes and designs the full ad. Image2Ad is upfront that its output is the visual asset, produced from a photo in about 10-15 seconds, and that the advertiser remains responsible for the copy, keyword strategy, and compliance review that Google Ads requires.',
+          'This distinction matters because some tools blur the line and imply an all-in-one ad generator writes and designs the full ad. Image2Ad is upfront that its output is the visual asset, produced from a photo in about a minute, and that the advertiser remains responsible for the copy, keyword strategy, and compliance review that Google Ads requires.',
         ],
       },
       {

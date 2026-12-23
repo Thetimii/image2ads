@@ -1,5 +1,13 @@
 import MarketingShell from "@/components/studio/MarketingShell";
 import Link from "next/link";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+  path: "/contact",
+  title: "Contact Image2Ad",
+  description:
+    "Questions about Image2Ad, your plan or an image? Write to us by email. Answers to common questions are here too.",
+});
 
 export default function Contact() {
   return (
@@ -18,7 +26,7 @@ export default function Contact() {
 
         <div className="prose prose-lg max-w-none">
           <p className="text-xl text-gray-700 mb-8">
-            Have questions about Image 2 Ads? We&apos;d love to hear from you!
+            Have questions about Image2Ad? We&apos;d love to hear from you!
           </p>
 
           <div className="grid md:grid-cols-2 gap-8">
@@ -69,7 +77,7 @@ export default function Contact() {
                     How fast is the AI generation?
                   </h3>
                   <p className="text-gray-700">
-                    Our AI generates professional ads in 10-15 seconds!
+                    A standard image takes about a minute. The Pro model takes three to five minutes.
                   </p>
                 </div>
 

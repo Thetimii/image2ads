@@ -226,7 +226,7 @@ export default function GeneratorPageWrapper({ user, profile, onShowUpgrade }: G
               <div>
                 <h2 className="text-xl font-bold text-gray-900">🎬 Unlock Video Generation</h2>
                 <p className="text-sm text-gray-500 mt-1">
-                  Video features require a Pro or Business subscription. Choose a plan to get started:
+                  Video is part of every paid plan. Choose one to get started:
                 </p>
               </div>
               <button
